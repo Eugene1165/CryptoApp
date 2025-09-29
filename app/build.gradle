@@ -8,6 +8,7 @@ apply plugin: 'kotlin-android'
 
 android {
     compileSdk = 35
+    buildToolsVersion="36.0.0"
     defaultConfig {
         applicationId = "com.example.cryptoapp"
         minSdk = 21
