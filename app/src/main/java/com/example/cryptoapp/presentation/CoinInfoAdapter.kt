@@ -40,11 +40,13 @@ class CoinInfoAdapter(private val context: Context) :
                 tvPrice.text = price
                 tvLastUpdate.text = String.format(lastUpdateTemplate, getFormattedTime())
                 Picasso.get().load(getFullImageUrl()).into(ivLogoCoin)
-                RecyclerView.ViewHolder.itemView.setOnClickListener {
-                    onCoinClickListener?.onCoinClick(this)
+
+                itemView.setOnClickListener {
+                    onCoinClickListener?.onCoinClick(coin)
                 }
             }
         }
+
     }
 
     inner class CoinInfoViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
