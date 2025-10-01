@@ -7,27 +7,34 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.RecyclerView
 import com.example.cryptoapp.R
 import com.example.cryptoapp.data.network.model.CoinInfoDto
+import com.example.cryptoapp.databinding.ActivityCoinPrceListBinding
+import com.example.cryptoapp.domain.CoinInfo
 
 class CoinPriceListActivity : AppCompatActivity() {
 
-    private lateinit var viewModel: CoinViewModel
+    private val coinViewModel by lazy {
+        ViewModelProvider(this)[CoinViewModel::class.java]
+    }
+
+    private lateinit var binding: ActivityCoinPrceListBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_coin_prce_list)
+        binding = ActivityCoinPrceListBinding.inflate(layoutInflater)
+        setContentView(binding.root)
         val adapter = CoinInfoAdapter(this)
         adapter.onCoinClickListener = object : CoinInfoAdapter.OnCoinClickListener {
-            override fun onCoinClick(coinInfoDto: CoinInfoDto) {
-                val intent = CoinDetailActivity.newIntent(
+            override fun onCoinClick(coinPriceInfo: CoinInfo) {
+                val intent = CoinDetailActivity.Companion.newIntent(
                     this@CoinPriceListActivity,
-                    coinInfoDto.fromSymbol
+                    coinPriceInfo.fromSymbol
                 )
                 startActivity(intent)
             }
         }
-        val rvCoinPriceList = findViewById<RecyclerView>(R.id.rvCoinPriceList)
-        rvCoinPriceList.adapter = adapter
-        viewModel = ViewModelProvider(this)[CoinViewModel::class.java]
-
+        binding.rvCoinPriceList.adapter = adapter
+        coinViewModel.coinInfoList.observe(this, Observer {
+            adapter.coinInfoList = it
+        })
     }
 }
