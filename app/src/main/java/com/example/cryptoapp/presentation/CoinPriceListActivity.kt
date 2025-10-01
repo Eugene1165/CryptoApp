@@ -28,8 +28,6 @@ class CoinPriceListActivity : AppCompatActivity() {
         val rvCoinPriceList = findViewById<RecyclerView>(R.id.rvCoinPriceList)
         rvCoinPriceList.adapter = adapter
         viewModel = ViewModelProvider(this)[CoinViewModel::class.java]
-        viewModel.priceList.observe(this, Observer {
-            adapter.coinInfoList = it
-        })
+
     }
 }
