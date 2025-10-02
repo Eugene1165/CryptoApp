@@ -3,14 +3,9 @@ package com.example.cryptoapp.presentation
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.widget.ImageView
-import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
-
 import com.example.cryptoapp.databinding.ActivityCoinDetailBinding
-
 import com.squareup.picasso.Picasso
 
 class CoinDetailActivity : AppCompatActivity() {
@@ -18,12 +13,12 @@ class CoinDetailActivity : AppCompatActivity() {
     private val coinViewModel by lazy {
         ViewModelProvider(this)[CoinViewModel::class.java]
     }
-
-    private lateinit var binding: ActivityCoinDetailBinding
+    private val binding by lazy{
+        ActivityCoinDetailBinding.inflate(layoutInflater)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityCoinDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
         if (!intent.hasExtra(EXTRA_FROM_SYMBOL)) {
             finish()
