@@ -10,7 +10,6 @@ import kotlin.getValue
 
 
 class CoinDetailActivity : AppCompatActivity() {
-
     private val binding by lazy {
         ActivityCoinDetailBinding.inflate(layoutInflater)
     }
@@ -32,7 +31,6 @@ class CoinDetailActivity : AppCompatActivity() {
                 )
                 .commit()
         }
-
     }
 
     companion object {

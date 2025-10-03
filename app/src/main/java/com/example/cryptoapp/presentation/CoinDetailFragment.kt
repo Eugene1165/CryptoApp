@@ -2,14 +2,11 @@ package com.example.cryptoapp.presentation
 
 import androidx.fragment.app.Fragment
 
-import android.content.Context
-import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 
-import androidx.databinding.DataBindingUtil.setContentView
 import androidx.lifecycle.ViewModelProvider
 
 import com.example.cryptoapp.databinding.FragmentCoinDetailBinding
@@ -28,7 +25,11 @@ class CoinDetailFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        _binding = FragmentCoinDetailBinding.inflate(inflater, container, false)
+        _binding = FragmentCoinDetailBinding.inflate(
+            inflater,
+            container,
+            false
+        )
         return binding.root
     }
 
@@ -54,18 +55,16 @@ class CoinDetailFragment : Fragment() {
 
     override fun onDestroy() {
         super.onDestroy()
-        _binding=null
+        _binding = null
     }
 
     companion object {
         private const val EXTRA_FROM_SYMBOL = "fSym"
         private const val EMPTY_SYMBOL = ""
-
         fun newInstance(fromSymbol: String): Fragment {
             return CoinDetailFragment().apply {
                 arguments = Bundle().apply {
                     putString(EXTRA_FROM_SYMBOL, fromSymbol)
-
                 }
             }
         }
