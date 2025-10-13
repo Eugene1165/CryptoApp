@@ -10,11 +10,13 @@ import com.example.cryptoapp.data.network.ApiFactory
 import kotlinx.coroutines.delay
 
 class RefreshDataWorker(
-    context: Context, workerParameters: WorkerParameters
+    context: Context,
+    workerParameters: WorkerParameters,
+    coinInfoDao: AppDatabase,
+    apiService: ApiFactory,
+    mapper: CoinMapper
 ) : CoroutineWorker(context, workerParameters) {
-    private val coinInfoDao = AppDatabase.getInstance(context).coinPriceInfoDao()
-    private val apiService = ApiFactory.apiService
-    private val mapper = CoinMapper()
+
 
     override suspend fun doWork(): Result {
         while (true) {
