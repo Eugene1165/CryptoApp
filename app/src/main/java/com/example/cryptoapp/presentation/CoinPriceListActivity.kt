@@ -9,8 +9,17 @@ import com.example.cryptoapp.databinding.ActivityCoinPriceListBinding
 
 import com.example.cryptoapp.domain.CoinInfo
 import com.example.cryptoapp.presentation.adapters.CoinInfoAdapter
+import javax.inject.Inject
 
-class CoinPriceListActivity : AppCompatActivity() {
+class CoinPriceListActivity  : AppCompatActivity() {
+
+    private lateinit var viewModel: CoinViewModel
+    @Inject
+    lateinit var viewModelFactory: ViewModelFactory
+
+    private val component by lazy {
+        (application as CoinApp).component
+    }
 
     private val coinViewModel by lazy {
         ViewModelProvider(this)[CoinViewModel::class.java]
@@ -20,6 +29,7 @@ class CoinPriceListActivity : AppCompatActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        component.inject(this)
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         val adapter = CoinInfoAdapter(this)
@@ -35,6 +45,7 @@ class CoinPriceListActivity : AppCompatActivity() {
         }
         binding.rvCoinPriceList.adapter = adapter
         binding.rvCoinPriceList.itemAnimator = null
+        viewModel= ViewModelProvider(this,viewModelFactory)[CoinViewModel::class.java]
         coinViewModel.coinInfoList.observe(this, Observer {
             adapter.submitList(it)
         })
