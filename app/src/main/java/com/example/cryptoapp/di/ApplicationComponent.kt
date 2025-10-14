@@ -6,11 +6,12 @@ import androidx.fragment.app.Fragment
 import com.example.cryptoapp.presentation.CoinApp
 import com.example.cryptoapp.presentation.CoinDetailFragment
 import com.example.cryptoapp.presentation.CoinPriceListActivity
+import dagger.Binds
 import dagger.BindsInstance
 import dagger.Component
 
 @ApplicationScope
-@Component(modules = [DataModule::class, ViewModelModule::class])
+@Component(modules = [DataModule::class, ViewModelModule::class, WorkerModule::class])
 interface ApplicationComponent {
 
     fun inject(activity: CoinPriceListActivity)
@@ -19,6 +20,9 @@ interface ApplicationComponent {
 
     @Component.Factory
     interface Factory {
+        @Binds
         fun create(@BindsInstance application: Application): ApplicationComponent
     }
+
+
 }

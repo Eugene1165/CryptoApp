@@ -2,6 +2,7 @@ package com.example.cryptoapp.data.workers
 
 import android.content.Context
 import androidx.work.CoroutineWorker
+import androidx.work.ListenableWorker
 import androidx.work.OneTimeWorkRequest
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkerParameters
@@ -10,16 +11,16 @@ import com.example.cryptoapp.data.mapper.CoinMapper
 import com.example.cryptoapp.data.network.ApiFactory
 import com.example.cryptoapp.data.network.ApiFactory.apiService
 import kotlinx.coroutines.delay
+import javax.inject.Inject
 
 class RefreshDataWorker(
     context: Context,
     workerParameters: WorkerParameters,
-    coinInfoDao: AppDatabase,
-    apiService: ApiFactory,
-    mapper: CoinMapper
-) : CoroutineWorker(context, workerParameters) {
-    val mapper = CoinMapper()
+    private val coinInfoDao: AppDatabase,
+    private val apiService: ApiFactory,
+    private val mapper: CoinMapper
 
+    ) : CoroutineWorker(context, workerParameters) {
 
     override suspend fun doWork(): Result {
         while (true) {
@@ -38,7 +39,7 @@ class RefreshDataWorker(
                     mapper.mapDtoToDbModel(it)
                 }
                 //кладем в бд
-                coinInfoDao.insertPriceList(dbModelList)
+                coinInfoDao.coinPriceInfoDao().insertPriceList(dbModelList)
             } catch (e: Exception) {
                 TODO("Not yet implemented")
             }
@@ -53,5 +54,18 @@ class RefreshDataWorker(
             return OneTimeWorkRequestBuilder<RefreshDataWorker>().build()
         }
 
+    }
+
+    class Factory @Inject constructor(
+        private val coinInfoDao: AppDatabase,
+        private val apiService: ApiFactory,
+        private val mapper: CoinMapper
+    ) : ChildWorkerFactory {
+        override fun create(
+            context: Context,
+            workerParameters: WorkerParameters
+        ): ListenableWorker {
+            return RefreshDataWorker(context, workerParameters, coinInfoDao, apiService, mapper)
+        }
     }
 }
