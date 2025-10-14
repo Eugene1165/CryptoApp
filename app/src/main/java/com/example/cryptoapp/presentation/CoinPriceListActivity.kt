@@ -11,52 +11,48 @@ import com.example.cryptoapp.domain.CoinInfo
 import com.example.cryptoapp.presentation.adapters.CoinInfoAdapter
 import javax.inject.Inject
 
-class CoinPriceListActivity  : AppCompatActivity() {
+class CoinPriceListActivity : AppCompatActivity() {
 
     private lateinit var viewModel: CoinViewModel
+
     @Inject
     lateinit var viewModelFactory: ViewModelFactory
+
+    private val binding by lazy {
+        ActivityCoinPriceListBinding.inflate(layoutInflater)
+    }
 
     private val component by lazy {
         (application as CoinApp).component
     }
 
-
-
-    private val coinViewModel by lazy {
-        ViewModelProvider(this)[CoinViewModel::class.java]
-    }
-    private val binding by lazy {
-        ActivityCoinPriceListBinding.inflate(layoutInflater)
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         component.inject(this)
+
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         val adapter = CoinInfoAdapter(this)
         adapter.onCoinClickListener = object : CoinInfoAdapter.OnCoinClickListener {
             override fun onCoinClick(coinPriceInfo: CoinInfo) {
-                if (isOnePaneMod()) {
+                if (isOnePaneMode()) {
                     launchDetailActivity(coinPriceInfo.fromSymbol)
                 } else {
                     launchDetailFragment(coinPriceInfo.fromSymbol)
                 }
-
             }
         }
         binding.rvCoinPriceList.adapter = adapter
         binding.rvCoinPriceList.itemAnimator = null
-        viewModel= ViewModelProvider(this,viewModelFactory)[CoinViewModel::class.java]
-        coinViewModel.coinInfoList.observe(this, Observer {
+        viewModel = ViewModelProvider(this, viewModelFactory)[CoinViewModel::class.java]
+        viewModel.coinInfoList.observe(this) {
             adapter.submitList(it)
-        })
+        }
     }
 
-    private fun isOnePaneMod() = binding.fragmentContainer == null
+    private fun isOnePaneMode() = binding.fragmentContainer == null
 
     private fun launchDetailActivity(fromSymbol: String) {
-        val intent = CoinDetailActivity.Companion.newIntent(
+        val intent = CoinDetailActivity.newIntent(
             this@CoinPriceListActivity,
             fromSymbol
         )
@@ -67,10 +63,7 @@ class CoinPriceListActivity  : AppCompatActivity() {
         supportFragmentManager.popBackStack()
         supportFragmentManager
             .beginTransaction()
-            .replace(
-                R.id.fragment_container,
-                CoinDetailFragment.newInstance(fromSymbol)
-            )
+            .replace(R.id.fragment_container, CoinDetailFragment.newInstance(fromSymbol))
             .addToBackStack(null)
             .commit()
     }
