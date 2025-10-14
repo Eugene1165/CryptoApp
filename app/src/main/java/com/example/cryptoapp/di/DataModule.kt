@@ -18,17 +18,32 @@ interface DataModule {
     fun bindsCoinRepository(impl: CoinRepositoryImpl): CoinRepository
 
     companion object {
+
+        // --- AppDatabase ---
         @Provides
         @ApplicationScope
-        fun provideCoinInfoDao(
-            application: Application
-        ): CoinInfoDao {
-            return AppDatabase.getInstance(application).coinPriceInfoDao()
+        fun provideAppDatabase(application: Application): AppDatabase {
+            return AppDatabase.getInstance(application)
         }
 
+        // --- CoinInfoDao ---
         @Provides
         @ApplicationScope
-        fun provideApiService(): ApiService{
+        fun provideCoinInfoDao(database: AppDatabase): CoinInfoDao {
+            return database.coinPriceInfoDao()
+        }
+
+        // --- ApiFactory ---
+        @Provides
+        @ApplicationScope
+        fun provideApiFactory(): ApiFactory {
+            return ApiFactory
+        }
+
+        // --- ApiService ---
+        @Provides
+        @ApplicationScope
+        fun provideApiService(): ApiService {
             return ApiFactory.apiService
         }
     }

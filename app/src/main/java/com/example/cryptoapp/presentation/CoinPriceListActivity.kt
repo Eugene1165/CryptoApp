@@ -21,6 +21,8 @@ class CoinPriceListActivity  : AppCompatActivity() {
         (application as CoinApp).component
     }
 
+
+
     private val coinViewModel by lazy {
         ViewModelProvider(this)[CoinViewModel::class.java]
     }

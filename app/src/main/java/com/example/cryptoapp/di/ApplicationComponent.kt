@@ -11,18 +11,26 @@ import dagger.BindsInstance
 import dagger.Component
 
 @ApplicationScope
-@Component(modules = [DataModule::class, ViewModelModule::class, WorkerModule::class])
+@Component(
+    modules = [
+        DataModule::class,
+        ViewModelModule::class,
+        WorkerModule::class
+    ]
+)
 interface ApplicationComponent {
 
     fun inject(activity: CoinPriceListActivity)
+
     fun inject(fragment: CoinDetailFragment)
+
     fun inject(application: CoinApp)
 
     @Component.Factory
     interface Factory {
-        @Binds
-        fun create(@BindsInstance application: Application): ApplicationComponent
+
+        fun create(
+            @BindsInstance application: Application
+        ): ApplicationComponent
     }
-
-
 }

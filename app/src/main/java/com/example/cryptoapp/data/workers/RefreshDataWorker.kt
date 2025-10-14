@@ -25,11 +25,11 @@ class RefreshDataWorker(
     override suspend fun doWork(): Result {
         while (true) {
             try {//получаем список из 50 попуялрных криптовалют
-                val topCoins = apiService.getTopCoinsInfo(limit = 50)
+                val topCoins = apiService.apiService.getTopCoinsInfo(limit = 50)
                 //после загрузки необходимо преобразовать коллекцию имен в строку
                 val fSyms = mapper.mapNamesListToString(topCoins)
                 //получаем полный прайс лист .Он вернет объект coinInfoJsonContainerDto
-                val jsonContainer = apiService.getFullPriceList(fSyms = fSyms)
+                val jsonContainer = apiService.apiService.getFullPriceList(fSyms = fSyms)
                 //преобразуем jsonContainer в коллекцию объектов
                 val coinInfoDtoList = mapper.mapJsonContainerToListCoinInfo(jsonContainer)
                 //на данный момент у нас полностью загружен список со всеми монетами в виде коллекции.

@@ -9,6 +9,7 @@ import dagger.multibindings.IntoMap
 
 @Module
 interface WorkerModule {
+
     @Binds
     @IntoMap
     @WorkerKey(RefreshDataWorker::class)
