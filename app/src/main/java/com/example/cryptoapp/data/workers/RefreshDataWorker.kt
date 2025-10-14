@@ -1,4 +1,5 @@
 package com.example.cryptoapp.data.workers
+
 import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.OneTimeWorkRequest
@@ -7,6 +8,7 @@ import androidx.work.WorkerParameters
 import com.example.cryptoapp.data.database.AppDatabase
 import com.example.cryptoapp.data.mapper.CoinMapper
 import com.example.cryptoapp.data.network.ApiFactory
+import com.example.cryptoapp.data.network.ApiFactory.apiService
 import kotlinx.coroutines.delay
 
 class RefreshDataWorker(
@@ -16,6 +18,7 @@ class RefreshDataWorker(
     apiService: ApiFactory,
     mapper: CoinMapper
 ) : CoroutineWorker(context, workerParameters) {
+    val mapper = CoinMapper()
 
 
     override suspend fun doWork(): Result {
@@ -44,9 +47,9 @@ class RefreshDataWorker(
     }
 
     companion object {
-        const val NAME="RefreshDataWorker"
+        const val NAME = "RefreshDataWorker"
 
-        fun makeRequest(): OneTimeWorkRequest{
+        fun makeRequest(): OneTimeWorkRequest {
             return OneTimeWorkRequestBuilder<RefreshDataWorker>().build()
         }
 

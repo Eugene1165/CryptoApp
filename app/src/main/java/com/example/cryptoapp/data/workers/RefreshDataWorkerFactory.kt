@@ -5,12 +5,15 @@ import androidx.work.ListenableWorker
 import androidx.work.WorkerFactory
 import androidx.work.WorkerParameters
 import com.example.cryptoapp.data.database.AppDatabase
+import com.example.cryptoapp.data.database.CoinInfoDao
 import com.example.cryptoapp.data.mapper.CoinMapper
 import com.example.cryptoapp.data.network.ApiFactory
+import ru.pavel.zubko.apps.cryptoapp2.data.network.ApiService
+import javax.inject.Inject
 
-class RefreshDataWorkerFactory(
-    private val coinInfoDao: AppDatabase,
-    private val apiService: ApiFactory,
+class RefreshDataWorkerFactory @Inject constructor(
+    private val coinInfoDao: CoinInfoDao,
+    private val apiService: ApiService,
     private val mapper: CoinMapper
 ) : WorkerFactory() {
 
