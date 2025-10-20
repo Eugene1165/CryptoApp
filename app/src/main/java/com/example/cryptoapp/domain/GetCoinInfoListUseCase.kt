@@ -7,5 +7,4 @@ class GetCoinInfoListUseCase @Inject constructor(
     private val repository: CoinRepository
 ) {
     operator fun invoke() = repository.getCoinInfoList()
-
 }

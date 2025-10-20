@@ -12,23 +12,17 @@ import com.example.cryptoapp.presentation.adapters.CoinInfoAdapter
 import javax.inject.Inject
 
 class CoinPriceListActivity : AppCompatActivity() {
-
     private lateinit var viewModel: CoinViewModel
-
     @Inject
     lateinit var viewModelFactory: ViewModelFactory
-
     private val binding by lazy {
         ActivityCoinPriceListBinding.inflate(layoutInflater)
     }
-
     private val component by lazy {
         (application as CoinApp).component
     }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         component.inject(this)
-
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         val adapter = CoinInfoAdapter(this)
@@ -48,9 +42,7 @@ class CoinPriceListActivity : AppCompatActivity() {
             adapter.submitList(it)
         }
     }
-
     private fun isOnePaneMode() = binding.fragmentContainer == null
-
     private fun launchDetailActivity(fromSymbol: String) {
         val intent = CoinDetailActivity.newIntent(
             this@CoinPriceListActivity,
@@ -58,7 +50,6 @@ class CoinPriceListActivity : AppCompatActivity() {
         )
         startActivity(intent)
     }
-
     private fun launchDetailFragment(fromSymbol: String) {
         supportFragmentManager.popBackStack()
         supportFragmentManager

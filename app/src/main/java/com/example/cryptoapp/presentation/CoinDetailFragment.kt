@@ -15,25 +15,19 @@ import com.squareup.picasso.Picasso
 import javax.inject.Inject
 
 class CoinDetailFragment : Fragment() {
-
     private lateinit var viewModel: CoinViewModel
-
     @Inject
     lateinit var viewModelFactory: ViewModelFactory
-
     private var _binding: FragmentCoinDetailBinding? = null
     private val binding: FragmentCoinDetailBinding
         get() = _binding ?: throw RuntimeException("FragmentCoinDetailBinding is null")
-
     private val component by lazy {
         (requireActivity().application as CoinApp).component
     }
-
     override fun onAttach(context: Context) {
         component.inject(this)
         super.onAttach(context)
     }
-
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -42,7 +36,6 @@ class CoinDetailFragment : Fragment() {
         _binding = FragmentCoinDetailBinding.inflate(inflater, container, false)
         return binding.root
     }
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val fromSymbol = getSymbol()
@@ -60,11 +53,9 @@ class CoinDetailFragment : Fragment() {
             }
         }
     }
-
     private fun getSymbol(): String {
         return requireArguments().getString(EXTRA_FROM_SYMBOL, EMPTY_SYMBOL)
     }
-
     companion object {
         private const val EXTRA_FROM_SYMBOL = "fSym"
         private const val EMPTY_SYMBOL = ""
