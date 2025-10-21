@@ -2,7 +2,6 @@ package com.example.cryptoapp.data.network
 
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
-import ru.pavel.zubko.apps.cryptoapp2.data.network.ApiService
 
 object ApiFactory {
 

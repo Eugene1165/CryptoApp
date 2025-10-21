@@ -1,8 +1,10 @@
-
+package com.example.cryptoapp.data.network
 import com.example.cryptoapp.data.network.model.CoinInfoJsonContainerDto
 import com.example.cryptoapp.data.network.model.CoinNamesListDto
 import retrofit2.http.GET
 import retrofit2.http.Query
+
+
 
 interface ApiService {
     @GET("top/totalvolfull")
